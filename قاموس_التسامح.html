@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>🕊️ قاموس التسامح</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Fredoka+One&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --c1:#43cea2;--c2:#185a9d;--c3:#f7971e;
+  --special:#009688;--nouns:#1976d2;--verbs:#7b2ff7;
+  --connectors:#e65c00;--opinions:#c0392b;--adjectives:#2e7d32;
+}
+body{
+  font-family:'Tajawal',sans-serif;
+  background:linear-gradient(135deg,#e0f7fa 0%,#e8f5e9 40%,#fff8e1 75%,#e3f2fd 100%);
+  min-height:100vh;
+  padding-bottom:60px;
+}
+
+/* HEADER */
+header{text-align:center;padding:28px 16px 12px;position:relative;z-index:2}
+.hbubble{
+  display:inline-block;
+  background:linear-gradient(135deg,#009688,#1976d2,#43cea2);
+  border-radius:28px;padding:16px 40px;
+  box-shadow:0 8px 28px rgba(0,150,136,.35);
+}
+.hbubble h1{font-family:'Fredoka One',cursive;font-size:clamp(1.6rem,5vw,2.8rem);color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.2)}
+.hbubble p{color:rgba(255,255,255,.92);font-size:.92rem;margin-top:4px;font-weight:500}
+
+/* UAE FLAG STRIP */
+.flag-strip{
+  display:flex;justify-content:center;align-items:center;gap:12px;
+  padding:10px 0 4px;
+}
+.flag-emoji{font-size:1.8rem}
+.flag-text{font-weight:900;color:#009688;font-size:1rem;letter-spacing:1px}
+
+/* TABS */
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:18px 14px 6px;position:relative;z-index:2}
+.tb{
+  font-family:'Tajawal',sans-serif;font-size:.9rem;font-weight:700;
+  padding:9px 18px;border:none;border-radius:50px;cursor:pointer;
+  background:#fff;color:#555;
+  box-shadow:0 3px 10px rgba(0,0,0,.1);
+  transition:all .22s cubic-bezier(.34,1.56,.64,1);
+  -webkit-tap-highlight-color:transparent;
+}
+.tb:hover{transform:translateY(-3px) scale(1.05)}
+.tb.on{color:#fff;transform:translateY(-3px) scale(1.06);box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.tb[data-c="all"].on     {background:linear-gradient(135deg,#009688,#1976d2)}
+.tb[data-c="special"].on {background:linear-gradient(135deg,#009688,#43cea2)}
+.tb[data-c="nouns"].on   {background:linear-gradient(135deg,#1976d2,#64b5f6);color:#fff}
+.tb[data-c="verbs"].on   {background:linear-gradient(135deg,#4776e6,#8e54e9)}
+.tb[data-c="con"].on     {background:linear-gradient(135deg,#e65c00,#f9d423);color:#4a1800}
+.tb[data-c="op"].on      {background:linear-gradient(135deg,#c0392b,#f7971e);color:#fff}
+.tb[data-c="adj"].on     {background:linear-gradient(135deg,#2e7d32,#66bb6a);color:#fff}
+
+/* SEARCH */
+.sw{display:flex;justify-content:center;padding:10px 16px 4px}
+.si{
+  font-family:'Tajawal',sans-serif;font-size:1rem;
+  padding:11px 20px;border-radius:50px;
+  border:2px solid #e0e0e0;outline:none;
+  width:100%;max-width:400px;text-align:right;
+  box-shadow:0 3px 8px rgba(0,0,0,.07);
+  transition:border-color .2s,box-shadow .2s;background:#fff;color:#333;
+}
+.si:focus{border-color:#009688;box-shadow:0 0 0 3px rgba(0,150,136,.18)}
+
+/* COUNT */
+.cnt{text-align:center;color:#999;font-size:.82rem;padding:4px;margin-bottom:4px}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+  gap:18px;padding:16px 22px;
+  max-width:1400px;margin:0 auto;
+}
+
+/* CARD */
+.card{
+  background:#fff;border-radius:22px;
+  box-shadow:0 5px 20px rgba(0,0,0,.09);
+  padding:20px 16px 16px;
+  display:flex;flex-direction:column;align-items:center;gap:9px;
+  border:2.5px solid transparent;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .22s;
+  animation:ci .45s cubic-bezier(.34,1.56,.64,1) both;
+  position:relative;overflow:hidden;
+}
+@keyframes ci{from{opacity:0;transform:translateY(28px) scale(.9)}to{opacity:1;transform:none}}
+.card:hover{transform:translateY(-7px) scale(1.02);box-shadow:0 16px 38px rgba(0,0,0,.13)}
+
+.card[data-c="special"]  {border-color:#009688;background:linear-gradient(160deg,#e0f7f4 0%,#fff 55%)}
+.card[data-c="nouns"]    {border-color:#1976d2;background:linear-gradient(160deg,#e3f0ff 0%,#fff 55%)}
+.card[data-c="verbs"]    {border-color:#8e54e9;background:linear-gradient(160deg,#f2eeff 0%,#fff 55%)}
+.card[data-c="con"]      {border-color:#e65c00;background:linear-gradient(160deg,#fff4ec 0%,#fff 55%)}
+.card[data-c="op"]       {border-color:#c0392b;background:linear-gradient(160deg,#fff0f0 0%,#fff 55%)}
+.card[data-c="adj"]      {border-color:#2e7d32;background:linear-gradient(160deg,#edfff4 0%,#fff 55%)}
+
+/* EMOJI SPHERE */
+.esph{
+  width:72px;height:72px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.4rem;line-height:1;
+  filter:drop-shadow(0 5px 12px rgba(0,0,0,.18));
+  animation:ef 3s ease-in-out infinite;
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1),filter .25s;
+  flex-shrink:0;
+}
+.card:hover .esph{transform:scale(1.2) rotate(-8deg);animation:none;filter:drop-shadow(0 10px 20px rgba(0,0,0,.22))}
+@keyframes ef{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+.card[data-c="special"] .esph{background:radial-gradient(circle at 35% 35%,#a8f0d8,#009688 60%,#004d40)}
+.card[data-c="nouns"]   .esph{background:radial-gradient(circle at 35% 35%,#90caf9,#1976d2 60%,#0d47a1)}
+.card[data-c="verbs"]   .esph{background:radial-gradient(circle at 35% 35%,#cbb4f8,#7b2ff7 60%,#3a0099)}
+.card[data-c="con"]     .esph{background:radial-gradient(circle at 35% 35%,#ffcc80,#e65c00 60%,#7a2f00)}
+.card[data-c="op"]      .esph{background:radial-gradient(circle at 35% 35%,#ef9a9a,#c0392b 60%,#7f0000)}
+.card[data-c="adj"]     .esph{background:radial-gradient(circle at 35% 35%,#a5d6a7,#2e7d32 60%,#1b5e20)}
+
+/* WORD */
+.aw{font-size:1.35rem;font-weight:900;text-align:center;line-height:1.3}
+.card[data-c="special"] .aw{color:#004d40}
+.card[data-c="nouns"]   .aw{color:#0d47a1}
+.card[data-c="verbs"]   .aw{color:#3a0099}
+.card[data-c="con"]     .aw{color:#7a2f00}
+.card[data-c="op"]      .aw{color:#7f0000}
+.card[data-c="adj"]     .aw{color:#1b5e20}
+
+/* BADGE */
+.badge{
+  font-size:.88rem;font-weight:700;
+  padding:4px 14px;border-radius:20px;color:#fff;
+}
+.card[data-c="special"] .badge{background:linear-gradient(90deg,#009688,#43cea2)}
+.card[data-c="nouns"]   .badge{background:linear-gradient(90deg,#1976d2,#64b5f6)}
+.card[data-c="verbs"]   .badge{background:linear-gradient(90deg,#4776e6,#8e54e9)}
+.card[data-c="con"]     .badge{background:linear-gradient(90deg,#e65c00,#f9d423);color:#4a1800}
+.card[data-c="op"]      .badge{background:linear-gradient(90deg,#c0392b,#f7971e)}
+.card[data-c="adj"]     .badge{background:linear-gradient(90deg,#2e7d32,#66bb6a)}
+
+/* EXAMPLE */
+.ex{
+  font-size:.85rem;color:#666;text-align:center;
+  line-height:1.65;padding:6px 8px;
+  background:rgba(0,0,0,.03);border-radius:10px;width:100%;
+}
+
+/* SOUND BTN */
+.sbtn{
+  width:50px;height:50px;border-radius:50%;border:none;cursor:pointer;
+  font-size:1.5rem;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(0,0,0,.15);
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .2s;
+  -webkit-tap-highlight-color:transparent;
+  position:relative;overflow:hidden;
+  user-select:none;-webkit-user-select:none;
+}
+.sbtn:hover{transform:scale(1.18);box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.sbtn:active{transform:scale(.93)}
+.sbtn.playing{animation:spin .6s ease}
+@keyframes spin{0%{transform:scale(1.3) rotate(0)}50%{transform:scale(1.1) rotate(-20deg)}100%{transform:scale(1) rotate(0)}}
+
+.card[data-c="special"] .sbtn{background:linear-gradient(135deg,#009688,#43cea2)}
+.card[data-c="nouns"]   .sbtn{background:linear-gradient(135deg,#1976d2,#64b5f6)}
+.card[data-c="verbs"]   .sbtn{background:linear-gradient(135deg,#4776e6,#8e54e9)}
+.card[data-c="con"]     .sbtn{background:linear-gradient(135deg,#e65c00,#f9d423)}
+.card[data-c="op"]      .sbtn{background:linear-gradient(135deg,#c0392b,#f7971e)}
+.card[data-c="adj"]     .sbtn{background:linear-gradient(135deg,#2e7d32,#66bb6a)}
+
+/* PULSE ring on play */
+.card.playing{animation:ring .5s ease}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(0,150,136,.4)}70%{box-shadow:0 0 0 16px rgba(0,150,136,0)}100%{box-shadow:0 5px 20px rgba(0,0,0,.09)}}
+
+/* NO RESULTS */
+.nores{text-align:center;padding:60px 20px;color:#ccc;font-size:1.2rem;grid-column:1/-1}
+
+/* TOAST */
+#toast{
+  position:fixed;bottom:28px;left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:rgba(30,30,30,.92);color:#fff;
+  padding:11px 26px;border-radius:22px;
+  font-family:'Tajawal',sans-serif;font-size:.95rem;
+  z-index:9999;opacity:0;
+  transition:opacity .3s,transform .3s;
+  pointer-events:none;white-space:nowrap;max-width:92vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* FLOATING DOVES */
+.dove{position:fixed;pointer-events:none;font-size:1.3rem;animation:fs linear infinite;z-index:0}
+@keyframes fs{0%{transform:translateY(0) rotate(0);opacity:.7}100%{transform:translateY(-100vh) rotate(360deg);opacity:0}}
+
+/* RESPONSIVE */
+@media(max-width:500px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px;padding:12px}
+  .card{padding:14px 10px 12px;gap:7px;border-radius:18px}
+  .esph{width:58px;height:58px;font-size:2rem}
+  .aw{font-size:1.1rem}
+  .badge{font-size:.78rem;padding:3px 10px}
+  .ex{font-size:.78rem}
+  .sbtn{width:42px;height:42px;font-size:1.3rem}
+  .hbubble{padding:12px 22px}
+  .tb{font-size:.82rem;padding:7px 13px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hbubble">
+    <h1>🕊️ قاموسُ دَرسِ التَّسَامُح 🇦🇪</h1>
+    <p>كلماتٌ مهمةٌ لفهم الدَّرس والتَّحدُّث والكتابة · اضغط 🔊 لسماع الكلمة والمثال</p>
+    <button onclick="say('التسامح','التسامح قيمة جميلة في الإمارات')" style="margin-top:10px;background:rgba(255,255,255,0.25);border:2px solid #fff;color:#fff;font-family:Tajawal,sans-serif;font-size:1rem;font-weight:700;padding:8px 24px;border-radius:30px;cursor:pointer;letter-spacing:1px;">🔊 اختبار الصوت</button>
+  </div>
+</header>
+
+<div class="sw">
+  <input class="si" id="Q" type="text" placeholder="🔍 ابحث عن كلمة..." oninput="render()">
+</div>
+
+<div class="tabs">
+  <button class="tb on" data-c="all"     onclick="setCat('all',this)">🌈 الكل</button>
+  <button class="tb"    data-c="special" onclick="setCat('special',this)">✨ كلمات الدرس</button>
+  <button class="tb"    data-c="nouns"   onclick="setCat('nouns',this)">🔵 الأسماء</button>
+  <button class="tb"    data-c="verbs"   onclick="setCat('verbs',this)">🟣 الأفعال</button>
+  <button class="tb"    data-c="con"     onclick="setCat('con',this)">🟠 أدوات الربط</button>
+  <button class="tb"    data-c="op"      onclick="setCat('op',this)">🔴 عبارات الرأي</button>
+  <button class="tb"    data-c="adj"     onclick="setCat('adj',this)">🌿 الصفات</button>
+</div>
+
+<p class="cnt" id="CNT"></p>
+<div class="grid" id="GRID"></div>
+<div id="toast"></div>
+
+<script>
+/* ============================================================
+   DATA — قاموس التسامح
+============================================================ */
+const W=[
+  /* ✨ كلمات الدرس الخاصة */
+  {c:'special',e:'🕊️',w:'التَّسامُح',t:'Tolerance',x:'التَّسامُح قيمةٌ جميلةٌ في الإمارات.'},
+  {c:'special',e:'🤝',w:'التَّعاوُن',t:'Cooperation',x:'التَّعاوُن يُساعدُنا على النَّجاح.'},
+  {c:'special',e:'💚',w:'المَحَبَّة',t:'Love',x:'المَحَبَّةُ تَجمعُ النَّاس.'},
+  {c:'special',e:'🌍',w:'التَّعايُش',t:'Coexistence',x:'التَّعايُشُ بين الثَّقافات أمرٌ مهم.'},
+  {c:'special',e:'🛡️',w:'الأَمن',t:'Safety / Security',x:'يُساعدُ التَّسامُحُ على تعزيزِ الأمنِ في المُجتمع.'},
+  {c:'special',e:'☮️',w:'السَّلام',t:'Peace',x:'نَعيشُ في سلامٍ في الإمارات.'},
+  {c:'special',e:'🙏',w:'الاحتِرام',t:'Respect',x:'أُظهِرُ الاحترامَ لجميعِ زُملائي.'},
+  {c:'special',e:'🤲',w:'المُساعَدة',t:'Help',x:'أُقدِّمُ المُساعدةَ لزُملائي.'},
+  {c:'special',e:'💬',w:'الخِلاف',t:'Disagreement',x:'نَحُلُّ الخِلافَ بالحِوار.'},
+  {c:'special',e:'😔',w:'الخَطأ',t:'Mistake',x:'كلُّ إنسانٍ يُمكنُ أن يُخطئ.'},
+  {c:'special',e:'💛',w:'الاعتِذار',t:'Apology',x:'الاعتذارُ خُطوةٌ جميلة.'},
+  {c:'special',e:'🎵',w:'الوِفاق',t:'Harmony',x:'الوِفاقُ يَجعلُ الحياةَ أفضل.'},
+  {c:'special',e:'💝',w:'الوُدّ',t:'Affection',x:'الوُدُّ يَزيدُ المَحبَّة.'},
+  {c:'special',e:'😊',w:'السَّعادة',t:'Happiness',x:'التَّسامُحُ يَجلِبُ السَّعادة.'},
+  {c:'special',e:'💭',w:'المَشاعِر',t:'Feelings',x:'أَحتَرمُ مَشاعِرَ الآخرين.'},
+  {c:'special',e:'❤️',w:'القَلب',t:'Heart',x:'القَلبُ المُتسامِحُ يَنشُرُ السَّعادة.'},
+  {c:'special',e:'🌟',w:'مُحمَّد بن زايِد',t:'Mohamed bin Zayed',x:'مُحمَّد بن زايِد قُدوةٌ في نَشرِ التَّسامُح.'},
+
+  /* 🔵 الأسماء */
+  {c:'nouns',e:'👨‍👩‍👧‍👦',w:'الأُسرة',t:'Family',x:'تُعلِّمُني أُسرتي قِيَمَ التَّسامُح.'},
+  {c:'nouns',e:'👥',w:'الأصدِقاء',t:'Friends',x:'أُحِبُّ مُساعدةَ أصدِقائي.'},
+  {c:'nouns',e:'🏫',w:'المُجتمَع',t:'Society',x:'يَستفيدُ المُجتمَعُ مِن التَّسامُح.'},
+  {c:'nouns',e:'🏛️',w:'الدَّولة',t:'State / Country',x:'تَحرِصُ الدَّولةُ على نَشرِ التَّسامُح.'},
+  {c:'nouns',e:'🏫',w:'المَدرَسة',t:'School',x:'نَتعلَّمُ التَّسامُحَ في المَدرَسة.'},
+  {c:'nouns',e:'🤝',w:'الصَّداقة',t:'Friendship',x:'الصَّداقةُ تَحتاجُ إلى التَّسامُح.'},
+  {c:'nouns',e:'🌏',w:'الثَّقافات',t:'Cultures',x:'التَّعايُشُ بين الثَّقافاتِ أمرٌ رائع.'},
+  {c:'nouns',e:'🌸',w:'العَفو',t:'Forgiveness',x:'العَفوُ يُقوِّي الصَّداقة.'},
+  {c:'nouns',e:'🕌',w:'الإمارات',t:'UAE',x:'الإماراتُ بلدُ التَّسامُح والسَّلام.'},
+  {c:'nouns',e:'📖',w:'القِيَم',t:'Values',x:'التَّسامُحُ مِن أجمَلِ القِيَم.'},
+
+  /* 🟣 الأفعال */
+  {c:'verbs',e:'🕊️',w:'يَتسامَح',t:'Tolerates',x:'يَتسامَحُ الطُّلَّابُ مع بَعضِهم.'},
+  {c:'verbs',e:'🙏',w:'يَغفِر',t:'Forgives',x:'يَغفِرُ عن الخَطأِ الصَّغير.'},
+  {c:'verbs',e:'😊',w:'يُسامِح',t:'Pardons',x:'يُسامِحُ صديقَه بعدَ اعتِذاره.'},
+  {c:'verbs',e:'💚',w:'يُحِب',t:'Loves',x:'يُحِبُّ الخيرَ للجميع.'},
+  {c:'verbs',e:'🏅',w:'يَحتَرِم',t:'Respects',x:'يَحتَرِمُ الآخرين.'},
+  {c:'verbs',e:'🤲',w:'يُساعِد',t:'Helps',x:'يُساعِدُ زُملاءَه في الفَصل.'},
+  {c:'verbs',e:'🤝',w:'يَتعاوَن',t:'Cooperates',x:'يَتعاوَنُ مع أصدِقائه.'},
+  {c:'verbs',e:'💬',w:'يَعتَذِر',t:'Apologizes',x:'يَعتَذِرُ عندَما يُخطئ.'},
+  {c:'verbs',e:'✅',w:'يَقبَل',t:'Accepts',x:'يَقبَلُ اختِلافَ الثَّقافات.'},
+  {c:'verbs',e:'😄',w:'يَسعَد',t:'Be happy',x:'يَسعَدُ عندَما يُساعِدُ الآخرين.'},
+  {c:'verbs',e:'💭',w:'يَشعُر',t:'Feels',x:'يَشعُرُ بالرَّاحةِ والسَّلام.'},
+  {c:'verbs',e:'✨',w:'يُصلِح',t:'Fixes',x:'يُصلِحُ الخِلافَ بين الأصدِقاء.'},
+  {c:'verbs',e:'🔑',w:'يَحُل',t:'Solves',x:'يَحُلُّ المُشكلةَ بالحِوار.'},
+  {c:'verbs',e:'📣',w:'يَنشُر',t:'Spreads',x:'يَنشُرُ المَحبَّةَ بين النَّاس.'},
+  {c:'verbs',e:'🌟',w:'يُقدِّر',t:'Appreciates',x:'يُقدِّرُ جُهودَ الآخرين.'},
+  {c:'verbs',e:'👂',w:'يَستَمِع',t:'Listens',x:'يَستَمِعُ إلى الرَّأيِ الآخر.'},
+  {c:'verbs',e:'🧠',w:'يَتفاهَم',t:'Understands',x:'يَتفاهَمُ مع زُملائه.'},
+  {c:'verbs',e:'💪',w:'يُشجِّع',t:'Encourages',x:'يُشجِّعُ على التَّسامُح.'},
+  {c:'verbs',e:'😊',w:'يَبتَسِم',t:'Smiles',x:'يَبتَسِمُ في وَجهِ الجَميع.'},
+  {c:'verbs',e:'🤝',w:'يَتصالَح',t:'Reconciles',x:'يَتصالَحُ مع صَديقِه.'},
+
+  /* 🟠 أدوات الربط */
+  {c:'con',e:'➕',w:'و',t:'And',x:'أَحتَرِمُ الجَميعَ وأُساعِدُهم.'},
+  {c:'con',e:'⏩',w:'ثُمَّ',t:'Then',x:'أَعتَذِرُ ثُمَّ نَتصالَح.'},
+  {c:'con',e:'✅',w:'أيضاً',t:'Also',x:'أُحِبُّ السَّلامَ أيضاً أُحِبُّ التَّعاوُن.'},
+  {c:'con',e:'🔗',w:'كذلك',t:'Also / As well as',x:'أُحِبُّ السَّلامَ كذلك أُحِبُّ نَشرَ المَحبَّة.'},
+  {c:'con',e:'💡',w:'لأنَّ',t:'Because',x:'أُحِبُّ التَّسامُحَ لأنَّه يَنشُرُ السَّعادة.'},
+  {c:'con',e:'➡️',w:'لِذلك',t:'Therefore',x:'أَحتَرِمُ الجَميعَ لِذلك نَعيشُ في سَلام.'},
+  {c:'con',e:'🔄',w:'إذن',t:'So',x:'نَتسامَحُ إذن نَسعَد.'},
+  {c:'con',e:'⏭️',w:'بَعدَ ذلك',t:'After that',x:'تَحدَّثنا وبَعدَ ذلك تَصالَحنا.'},
+  {c:'con',e:'🏁',w:'أخيراً',t:'Finally',x:'أخيراً عادَ الوِفاقُ بَينَنا.'},
+  {c:'con',e:'📌',w:'على سَبيلِ المِثال',t:'For example',x:'على سَبيلِ المِثال، أُساعِدُ زُملائي.'},
+  {c:'con',e:'🌱',w:'بالإضافة إلى',t:'In addition',x:'أَحتَرِمُ الجَميعَ بالإضافةِ إلى ذلك أُساعِدُهم.'},
+  {c:'con',e:'↔️',w:'مِن جِهةٍ أُخرى',t:'On the other hand',x:'مِن جِهةٍ أُخرى، يَجِبُ أن نَستَمِعَ للآخرين.'},
+  {c:'con',e:'⏳',w:'بَينَما',t:'While',x:'يَتحدَّثُ الطُّلَّابُ باحترامٍ بَينَما يَعمَلون معاً.'},
+
+  /* 🔴 عبارات الرأي */
+  {c:'op',e:'💬',w:'في رَأيي',t:'In my opinion',x:'في رَأيي، التَّسامُحُ قِيمةٌ مهمَّة.'},
+  {c:'op',e:'🧠',w:'أَعتَقِدُ أنَّ',t:'I believe that',x:'أَعتَقِدُ أنَّ التَّسامُحَ يَبني المُجتمَع.'},
+  {c:'op',e:'👁️',w:'أَرى أنَّ',t:'I think that',x:'أَرى أنَّ الاحترامَ أساسُ التَّسامُح.'},
+  {c:'op',e:'💭',w:'أَظُنُّ أنَّ',t:'I think that',x:'أَظُنُّ أنَّ العَفوَ عندَ الكِرام.'},
+  {c:'op',e:'🔭',w:'مِن وَجهةِ نَظري',t:'From my point of view',x:'مِن وَجهةِ نَظري، السَّلامُ ضَروري.'},
+  {c:'op',e:'⭐',w:'أُفضِّل',t:'I prefer',x:'أُفضِّلُ الحِوارَ عندَ الخِلاف.'},
+  {c:'op',e:'✅',w:'أُوافِقُ على',t:'I agree with',x:'أُوافِقُ على أهمِّيةِ التَّسامُح.'},
+  {c:'op',e:'❌',w:'لا أُوافِقُ على',t:'I do not agree with',x:'لا أُوافِقُ على العُنف.'},
+  {c:'op',e:'🕊️',w:'أَرى أنَّ التَّسامُحَ',t:'I think tolerance is an important value',x:'أَرى أنَّ التَّسامُحَ قِيمةٌ مهمَّة.'},
+  {c:'op',e:'🌟',w:'في رَأيي التَّسامُح',t:'Tolerance is the secret of a beautiful life',x:'في رَأيي التَّسامُحُ سِرُّ الحياةِ الجَميلة.'},
+
+  /* 🌿 الصفات */
+  {c:'adj',e:'🕊️',w:'مُتسامِح',t:'Tolerant',x:'هو طالِبٌ مُتسامِح.'},
+  {c:'adj',e:'💚',w:'طَيِّب',t:'Kind',x:'هي فتاةٌ طَيِّبة.'},
+  {c:'adj',e:'🤝',w:'مُتعاوِن',t:'Cooperative',x:'هو مُتعاوِنٌ مع الجَميع.'},
+  {c:'adj',e:'❤️',w:'مُحِب',t:'Loving',x:'هو مُحِبٌّ للخَير.'},
+  {c:'adj',e:'🏅',w:'مُحتَرِم',t:'Respectful',x:'هو مُحتَرِمٌ مع الكِبار.'},
+  {c:'adj',e:'😊',w:'سَعيد',t:'Happy',x:'الطَّالبُ المُتسامِحُ سَعيد.'},
+  {c:'adj',e:'🌸',w:'وَدود',t:'Friendly',x:'هو شَخصٌ وَدودٌ ومُحَبَّب.'},
+  {c:'adj',e:'🌿',w:'لَطيف',t:'Nice',x:'هو لَطيفٌ مع زُملائه.'},
+  {c:'adj',e:'🧠',w:'مُتفهِّم',t:'Understanding',x:'هو مُتفهِّمٌ للآخرين.'},
+  {c:'adj',e:'🤝',w:'مُتصالِح',t:'Reconciled',x:'هو مُتصالِحٌ مع الجَميع.'},
+  {c:'adj',e:'⌛',w:'صَبور',t:'Patient',x:'هو إنسانٌ صَبور.'},
+  {c:'adj',e:'☮️',w:'مُسالِم',t:'Peaceful',x:'هو إنسانٌ مُسالِم.'},
+  {c:'adj',e:'🏆',w:'ناجِح',t:'Successful',x:'الطَّالبُ الناجِحُ يَحتَرِمُ الجَميع.'},
+  {c:'adj',e:'⭐',w:'مُفيد',t:'Useful',x:'التَّسامُحُ أمرٌ مُفيد.'},
+  {c:'adj',e:'✨',w:'إيجابي',t:'Positive',x:'هو شَخصٌ إيجابيٌّ دائماً.'},
+];
+
+/* ============================================================
+   TTS — Web Speech API (نسخة محسّنة وموثوقة)
+============================================================ */
+let arVoice = null;
+let voicesLoaded = false;
+
+function getArabicVoice(){
+  const voices = window.speechSynthesis.getVoices();
+  return voices.find(v => v.lang === 'ar-SA')
+      || voices.find(v => v.lang === 'ar-EG')
+      || voices.find(v => v.lang === 'ar-AE')
+      || voices.find(v => v.lang === 'ar')
+      || voices.find(v => v.lang.startsWith('ar'))
+      || null;
+}
+
+function say(word, example){
+  if(!('speechSynthesis' in window)){
+    toast('⚠️ متصفحك لا يدعم ميزة الصوت');
+    return;
+  }
+
+  // إيقاف أي نطق سابق
+  window.speechSynthesis.cancel();
+
+  const doSpeak = () => {
+    const text = word + ' . ' + example;
+    const utt = new SpeechSynthesisUtterance(text);
+    utt.lang   = 'ar-SA';
+    utt.rate   = 0.78;
+    utt.pitch  = 1.0;
+    utt.volume = 1.0;
+
+    // محاولة الحصول على صوت عربي
+    const voice = getArabicVoice();
+    if(voice) utt.voice = voice;
+
+    utt.onstart = () => {};
+    utt.onerror = (e) => {
+      if(e.error !== 'interrupted' && e.error !== 'canceled'){
+        // إعادة المحاولة مرة واحدة بدون تحديد الصوت
+        const utt2 = new SpeechSynthesisUtterance(text);
+        utt2.lang = 'ar';
+        utt2.rate = 0.78;
+        window.speechSynthesis.cancel();
+        setTimeout(()=> window.speechSynthesis.speak(utt2), 200);
+      }
+    };
+
+    // Chrome bug fix: يتوقف أحياناً عند النصوص الطويلة
+    const resumeTimer = setInterval(()=>{
+      if(!window.speechSynthesis.speaking){ clearInterval(resumeTimer); return; }
+      if(window.speechSynthesis.paused)    window.speechSynthesis.resume();
+    }, 250);
+    setTimeout(()=> clearInterval(resumeTimer), 20000);
+
+    window.speechSynthesis.speak(utt);
+  };
+
+  // انتظار تحميل الأصوات إن لم تكن جاهزة
+  const voices = window.speechSynthesis.getVoices();
+  if(voices.length > 0){
+    doSpeak();
+  } else {
+    window.speechSynthesis.onvoiceschanged = () => {
+      window.speechSynthesis.onvoiceschanged = null;
+      doSpeak();
+    };
+    // fallback بعد ثانية إن لم يُطلق الحدث
+    setTimeout(doSpeak, 1000);
+  }
+}
+
+/* ============================================================
+   UI
+============================================================ */
+let CAT='all';
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+function render(){
+  const grid=document.getElementById('GRID');
+  const q=document.getElementById('Q').value.trim();
+  grid.innerHTML='';
+  let n=0;
+  W.forEach((w,i)=>{
+    if(CAT!=='all'&&w.c!==CAT) return;
+    if(q&&!w.w.includes(q)&&!w.t.toLowerCase().includes(q.toLowerCase())&&!w.x.includes(q)) return;
+    n++;
+    const d=document.createElement('div');
+    d.className='card'; d.dataset.c=w.c;
+    d.style.animationDelay=(n*.038)+'s';
+    const sw=w.w.replace(/'/g,'&#39;');
+    const sx=w.x.replace(/'/g,'&#39;');
+    d.innerHTML=
+      `<div class="esph">${w.e}</div>`+
+      `<div class="aw">${w.w}</div>`+
+      `<div class="badge">${w.t}</div>`+
+      `<div class="ex">${w.x}</div>`+
+      `<button class="sbtn" aria-label="استمع" `+
+        `ontouchstart="event.stopPropagation();play(this,'${sw}','${sx}')" `+
+        `onclick="event.stopPropagation();play(this,'${sw}','${sx}')">🔊</button>`;
+    d.addEventListener('click',()=>play(null,w.w,w.x));
+    grid.appendChild(d);
+  });
+  document.getElementById('CNT').textContent=n+' كلمة';
+  if(!n) grid.innerHTML='<div class="nores">🔍 لا توجد نتائج...</div>';
+}
+
+function play(btn,word,example){
+  const card=btn?btn.closest('.card'):null;
+  if(card){ card.classList.add('playing'); setTimeout(()=>card.classList.remove('playing'),700); }
+  if(btn){  btn.classList.add('playing');  setTimeout(()=>btn.classList.remove('playing'),600); }
+  say(word, example);
+}
+
+function setCat(c,btn){
+  CAT=c;
+  document.querySelectorAll('.tb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  render();
+}
+
+/* Floating doves & peace symbols */
+(function(){
+  const em=['🕊️','✨','🌟','💫','🌿','🤝','☮️','💚','🌸','⭐'];
+  for(let i=0;i<16;i++){
+    const s=document.createElement('div');
+    s.className='dove';
+    s.textContent=em[Math.floor(Math.random()*em.length)];
+    s.style.cssText=`left:${Math.random()*100}%;bottom:-30px;`+
+      `animation-duration:${5+Math.random()*7}s;animation-delay:${Math.random()*10}s`;
+    document.body.appendChild(s);
+  }
+})();
+
+/* Init */
+render();
+</script>
+</body>
+</html>
